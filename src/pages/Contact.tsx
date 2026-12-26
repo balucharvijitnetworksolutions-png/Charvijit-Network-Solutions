@@ -1,9 +1,8 @@
 import { ContactForm } from '../components/ContactForm'
+import { EmailText } from '../components/EmailText'
 import { Icon } from '../components/Icon'
 import { PageHeader } from '../components/PageHeader'
 import { beforeYouCall, business, mapEmbedUrl } from '../content'
-
-const [mailbox, domain] = business.email.split('@')
 
 export function Contact() {
   return (
@@ -45,9 +44,7 @@ export function Contact() {
                 </dt>
                 <dd>
                   <a href={`mailto:${business.email}`}>
-                    {/* On a narrow phone the address wraps before the @. */}
-                    {mailbox}
-                    <wbr />@{domain}
+                    <EmailText />
                   </a>
                 </dd>
               </div>

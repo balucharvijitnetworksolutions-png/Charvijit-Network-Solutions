@@ -1,5 +1,7 @@
 import logo from '../assets/logo.png'
 import { business, mapUrl, navLinks, services } from '../content'
+import { EmailText } from './EmailText'
+import { Icon } from './Icon'
 
 export function Footer() {
   return (
@@ -25,15 +27,26 @@ export function Footer() {
           <ul>
             {services.map((service) => (
               <li key={service.id}>
-                <a href={`/services/#${service.id}`}>{service.title}</a>
+                <a href={`/services/#${service.id}`}>
+                  <span className="full-title">{service.title}</span>
+                  <span className="short-title">{service.shortTitle}</span>
+                </a>
               </li>
             ))}
           </ul>
         </nav>
         <div className="footer-contact">
           <h2>Contact</h2>
-          <a href={business.phoneHref}>{business.phone}</a>
-          <a href={`mailto:${business.email}`}>{business.email}</a>
+          <a href={business.phoneHref}>
+            <Icon name="phone" />
+            {business.phone}
+          </a>
+          <a href={`mailto:${business.email}`}>
+            <Icon name="mail" />
+            <span>
+              <EmailText />
+            </span>
+          </a>
           <address>
             <a
               href={mapUrl}
@@ -41,9 +54,12 @@ export function Footer() {
               rel="noreferrer"
               title="Open in Google Maps"
             >
-              {business.address.map((line) => (
-                <span key={line}>{line}</span>
-              ))}
+              <Icon name="pin" />
+              <span>
+                {business.address.map((line) => (
+                  <span key={line}>{line}</span>
+                ))}
+              </span>
             </a>
           </address>
           {business.hours && <p>{business.hours}</p>}

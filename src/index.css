@@ -1430,6 +1430,11 @@ footer li a {
   padding-block: 5px;
   line-height: 1.4;
 }
+/* Shown on phones only. */
+.short-title,
+.footer-contact .icon {
+  display: none;
+}
 .footer-contact {
   display: grid;
   align-content: start;
@@ -2081,14 +2086,78 @@ footer li a {
     font-weight: 500;
   }
 
-  .footer-grid nav:first-of-type ul {
-    columns: 2;
+  /* Footer: logo beside the name, links in two columns, contacts with icons. */
+  footer {
+    padding-top: 32px;
   }
   .footer-grid {
-    gap: 26px;
+    gap: 0;
+    padding-bottom: 0;
+  }
+  .footer-grid > * {
+    padding-block: 20px 14px;
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+  }
+  .footer-brand {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 14px;
+    padding-block: 0 22px;
+    border-top: 0;
+  }
+  .footer-brand img {
+    width: 54px;
+    height: 54px;
+    margin: 0;
+    padding: 4px;
+  }
+  .footer-brand strong {
+    font-size: 1.1rem;
+  }
+  .footer-brand p {
+    grid-column: 1 / -1;
+    margin-top: 14px;
   }
   footer h2 {
     margin-bottom: 4px;
+    font-size: 1rem;
+  }
+  .footer-grid nav ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: 10px;
+  }
+  .full-title {
+    display: none;
+  }
+  .short-title {
+    display: inline;
+    white-space: nowrap;
+  }
+  .footer-contact {
+    justify-items: stretch;
+  }
+  .footer-contact a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding-block: 8px;
+  }
+  .footer-contact address a {
+    display: flex;
+    align-items: flex-start;
+  }
+  .footer-contact .icon {
+    display: block;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    color: #a9cbf5;
+  }
+  .copyright {
+    text-align: center;
   }
 }
 
