@@ -12,6 +12,12 @@ export function Header({ path }: { path: string }) {
     <header
       className="site-header"
       onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
+      onBlur={(e) => {
+        // Tabbing on to the page behind closes the full-screen menu.
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) {
+          setOpen(false)
+        }
+      }}
     >
       <div className="wrap header-row">
         <a className="wordmark" href="/">
@@ -20,7 +26,12 @@ export function Header({ path }: { path: string }) {
             Charvijit <span>Network Solutions</span>
           </div>
         </a>
-        <nav id="site-nav" className={open ? 'open' : ''} aria-label="Main">
+        <nav
+          id="site-nav"
+          className={open ? 'open' : ''}
+          aria-label="Main"
+          onClick={() => setOpen(false)}
+        >
           {headerLinks.map((link) => (
             <a
               key={link.href}
@@ -30,6 +41,10 @@ export function Header({ path }: { path: string }) {
               {link.label}
             </a>
           ))}
+          {/* Shown in the phone menu, where the button beside it is hidden. */}
+          <a className="button primary nav-cta" href="/contact/">
+            Get in Touch
+          </a>
         </nav>
         <a className="button primary header-cta" href="/contact/">
           Get in Touch

@@ -193,6 +193,9 @@ a {
 .site-header nav a:hover {
   color: var(--blue);
 }
+.site-header .nav-cta {
+  display: none;
+}
 .header-cta {
   min-height: 44px;
   padding: 8px 18px;
@@ -326,6 +329,11 @@ a {
 }
 .hero-services a:hover .icon {
   color: inherit;
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+  }
 }
 @keyframes float {
   from {
@@ -1465,25 +1473,58 @@ footer li a {
   .header-row {
     gap: 12px;
   }
+  /* The menu covers the page below the header; the page shows through it. */
   .site-header nav {
     display: none;
-    position: absolute;
-    inset: 100% 0 auto;
+    position: fixed;
+    inset: 73px 0 0;
     flex-direction: column;
-    gap: 0;
-    padding: 8px clamp(18px, 5vw, 48px) 20px;
-    background: #fff;
-    border-bottom: 1px solid var(--line);
+    align-items: center;
+    gap: 6px;
+    padding: 24px;
+    overflow-y: auto;
+    background: rgb(20 36 64 / 0.62);
+    backdrop-filter: blur(5px);
   }
   .site-header nav.open {
     display: flex;
+    animation: menu-in 0.25s ease-out;
   }
   .site-header nav a {
-    padding-block: 12px;
-    border-bottom: 1px solid var(--line);
+    padding: 12px 20px;
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .header-cta {
+    display: none;
+  }
+  .site-header .nav-cta {
+    display: inline-flex;
+    min-height: 54px;
+    margin-top: 20px;
+    padding: 10px 36px;
+    font-size: 1.15rem;
+  }
+  .site-header nav a:first-child {
+    margin-top: auto;
   }
   .site-header nav a:last-child {
-    border-bottom: 0;
+    margin-bottom: auto;
+  }
+  .site-header nav a[aria-current],
+  .site-header nav a:hover {
+    color: #fff;
+  }
+  .site-header nav a[aria-current] {
+    box-shadow: inset 0 -3px #a9cbf5;
+  }
+  .site-header nav a:focus-visible {
+    outline-color: #fff;
+  }
+  html:has(.site-header nav.open) {
+    overflow: hidden;
   }
 }
 
@@ -1716,10 +1757,6 @@ footer li a {
   .wordmark span {
     font-size: 0.85rem;
   }
-  .header-cta {
-    padding-inline: 11px;
-    font-size: 0.9rem;
-  }
   .actions .button {
     width: 100%;
   }
@@ -1746,6 +1783,7 @@ footer li a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .site-header nav.open,
   .hero-services li,
   .tip-panel {
     animation: none;
@@ -1788,19 +1826,256 @@ footer li a {
     height: 100%;
   }
 }
-@media (max-width: 860px) {
-  .hero-services {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+/* Phones and tablets. Nothing here applies above 1000px. */
+@media (max-width: 1000px) {
+  .hero-inner {
+    padding-block: 44px 36px;
   }
-}
-@media (max-width: 400px) {
+  .hero-photo {
+    mask-image:
+      linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent),
+      linear-gradient(transparent, #000 12%, #000 88%, transparent);
+  }
+  /* As on a computer, the services float on both sides of the racks. */
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 16px 24px;
+  }
+  .hero-photo {
+    width: auto;
+    height: 420px;
+    margin: 0;
+    justify-self: center;
+  }
+  .hero-photo,
   .hero-services {
-    gap: 10px;
+    grid-area: 2 / 1;
+  }
+  .hero-services {
+    grid-template-columns: auto auto;
+    align-self: stretch;
+    align-content: space-evenly;
+    gap: 0;
+    margin: 0;
+  }
+  .hero-services li:nth-child(n) {
+    justify-self: start;
+    align-self: center;
+    max-width: 136px;
+  }
+  .hero-services li:nth-child(even) {
+    justify-self: end;
+  }
+  .hero-services li:nth-child(4n + 1) {
+    margin-left: 10px;
+  }
+  .hero-services li:nth-child(4n) {
+    margin-right: 10px;
+  }
+  .hero-services li:nth-child(3n + 2) {
+    animation-duration: 6s;
+    animation-delay: -2s;
+  }
+  .hero-services li:nth-child(3n) {
+    animation-duration: 7s;
+    animation-delay: -5s;
   }
   .hero-services a {
-    gap: 8px;
-    padding-inline: 10px;
+    gap: 7px;
+    min-height: 46px;
+    padding: 6px 10px 6px 8px;
     font-size: 0.9rem;
+  }
+  .hero-services .icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Links are tall enough for a finger. */
+  footer li a,
+  .footer-contact > a {
+    padding-block: 11px;
+  }
+  .about-facts dd a,
+  .contact-details dd a,
+  .service-cards h3 a {
+    display: inline-block;
+    padding-block: 11px;
+    margin-block: -11px;
+  }
+  .service-index a {
+    padding-block: 12px;
+  }
+}
+
+/* Tablets: the racks stay beside the text. */
+@media (min-width: 641px) and (max-width: 1000px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .hero-photo,
+  .hero-services {
+    grid-area: 1 / 2;
+  }
+}
+
+/* On small tablets and phones the form comes before the map. */
+@media (max-width: 860px) {
+  .contact-details {
+    display: contents;
+  }
+  .contact-details h2,
+  .contact-details dl {
+    background: var(--blue-deep);
+    color: #fff;
+  }
+  .contact .map {
+    order: 1;
+    height: 260px;
+    min-height: 0;
+  }
+}
+
+/* Phones */
+@media (max-width: 560px) {
+  .band {
+    padding-block: 48px;
+  }
+  .page-header {
+    padding-block: 34px;
+  }
+  .hero-inner {
+    padding-block: 34px 30px;
+  }
+  .lead {
+    margin-top: 16px;
+    font-size: 1.1rem;
+  }
+  .hero .actions {
+    margin-top: 24px;
+  }
+
+  /* The icon or number sits beside the title instead of above it. */
+  .service-cards > li {
+    grid-row: auto;
+    grid-template-rows: none;
+    grid-template-columns: 34px minmax(0, 1fr);
+    column-gap: 14px;
+    margin-bottom: 12px;
+    padding: 18px 18px 2px;
+  }
+  .service-cards {
+    margin-bottom: -12px;
+  }
+  .service-cards .icon {
+    width: 34px;
+    height: 34px;
+  }
+  .service-cards h3 {
+    align-self: center;
+    margin-top: 0;
+  }
+  .service-cards > li > p {
+    grid-column: 2;
+    margin-block: 6px 14px;
+  }
+  .service-cards .tip {
+    grid-column: 1 / -1;
+  }
+  .checks ol {
+    gap: 12px;
+  }
+  .checks li {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 14px;
+    padding: 18px;
+  }
+  .checks li::before {
+    width: 36px;
+    height: 36px;
+    margin: 0;
+  }
+  .checks li h3 {
+    align-self: center;
+  }
+  .checks li p {
+    grid-column: 2;
+    margin-top: 4px;
+  }
+  .service-intro {
+    display: flex;
+    gap: 14px;
+  }
+  .service-intro .icon {
+    width: 34px;
+    height: 34px;
+  }
+  .service-intro h2 {
+    margin-top: 2px;
+  }
+  .service-details {
+    gap: 14px;
+  }
+  .service-details section {
+    padding: 22px 18px;
+  }
+  .service-details figure,
+  .service-details .router-photo {
+    margin-top: 20px;
+  }
+  .service-facts {
+    gap: 18px;
+    margin-block: 20px;
+    padding-top: 18px;
+  }
+  .service-details .button {
+    width: 100%;
+  }
+
+  /* The page index becomes one row to swipe through. */
+  .service-layout {
+    gap: 24px;
+  }
+  .service-index {
+    display: block;
+  }
+  .service-index h2 {
+    margin-bottom: 8px;
+  }
+  .service-index ul {
+    display: flex;
+    gap: 8px;
+    margin-inline: calc(-1 * clamp(18px, 5vw, 48px));
+    padding: 3px clamp(18px, 5vw, 48px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .service-index li {
+    flex: none;
+    border: 0;
+  }
+  .service-index a {
+    padding: 11px 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .footer-grid nav:first-of-type ul {
+    columns: 2;
+  }
+  .footer-grid {
+    gap: 26px;
+  }
+  footer h2 {
+    margin-bottom: 4px;
   }
 }
 
