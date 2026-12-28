@@ -1,15 +1,7 @@
-import type { ReactNode } from 'react'
-import { CablingFigure } from '../components/CablingFigure'
 import { CallToAction } from '../components/CallToAction'
 import { Icon } from '../components/Icon'
 import { PageHeader } from '../components/PageHeader'
-import { RouterPhoto } from '../components/RouterPhoto'
 import { services } from '../content'
-
-const pictures: Record<string, ReactNode> = {
-  cabling: <CablingFigure />,
-  routers: <RouterPhoto />,
-}
 
 export function Services() {
   return (
@@ -40,7 +32,6 @@ export function Services() {
                     <p>{service.text}</p>
                   </div>
                 </div>
-                {pictures[service.id]}
                 <div className="service-facts">
                   <div>
                     <h3>Useful when</h3>

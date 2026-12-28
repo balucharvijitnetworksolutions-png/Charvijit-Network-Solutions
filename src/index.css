@@ -949,10 +949,6 @@ footer :focus-visible {
   color: var(--muted);
   font-size: 1.1rem;
 }
-.service-details figure,
-.service-details .router-photo {
-  margin-top: 28px;
-}
 .service-facts {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2041,10 +2037,6 @@ footer li a {
   }
   .service-details section {
     padding: 22px 18px;
-  }
-  .service-details figure,
-  .service-details .router-photo {
-    margin-top: 20px;
   }
   .service-facts {
     gap: 18px;
